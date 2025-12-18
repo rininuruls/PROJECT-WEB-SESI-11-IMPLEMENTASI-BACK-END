@@ -34,6 +34,7 @@ class AdminKostController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric',
+            'owner_phone' => 'required|string|max:20',
             'type' => 'required|in:putra,putri,campur',
             'city' => 'required|string',
             'district' => 'required|string',
@@ -50,6 +51,7 @@ class AdminKostController extends Controller
             'name' => $request->name,
             'slug' => Str::slug($request->name) . '-' . time(), // Bikin slug unik
             'price' => $request->price,
+            'owner_phone' => $request->owner_phone,
             'type' => $request->type,
             'city' => $request->city,
             'district' => $request->district,
@@ -100,6 +102,7 @@ class AdminKostController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric',
+            'owner_phone' => 'required|string|max:20',
             'type' => 'required|in:putra,putri,campur',
             'city' => 'required|string',
             'district' => 'required|string',
@@ -115,6 +118,7 @@ class AdminKostController extends Controller
             // Slug kita biarkan tetap atau update (opsional). Di sini kita update jika nama berubah.
             'slug' => Str::slug($request->name) . '-' . $kost->id, 
             'price' => $request->price,
+            'owner_phone' => $request->owner_phone,
             'type' => $request->type,
             'city' => $request->city,
             'district' => $request->district,

@@ -43,8 +43,10 @@ class User extends Authenticatable
     }
 
     // Relasi: User punya banyak Wishlist
-    public function wishlists()
+   public function wishlists()
     {
-        return $this->hasMany(Wishlist::class);
+        // belongsToMany artinya: Satu user punya banyak kos di tabel 'wishlists'
+        return $this->belongsToMany(BoardingHouse::class, 'wishlists', 'user_id', 'boarding_house_id')
+                    ->withTimestamps();
     }
 }

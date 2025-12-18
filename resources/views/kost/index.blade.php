@@ -28,6 +28,14 @@
             <a href="{{ route('dashboard') }}" class="hover:text-gray-300 opacity-70 hover:opacity-100">HOME</a>
             <a href="#" class="hover:text-gray-300 opacity-70 hover:opacity-100">ABOUT</a>
             <a href="{{ route('kost.index') }}" class="text-white border-b-2 border-white pb-1">KOST</a>
+            <a href="{{ route('wishlist.index') }}" class="hover:text-red-400 border-b-2 border-transparent hover:border-red-400 pb-1 flex items-center gap-1 transition ml-4">
+                <i class="fas fa-heart"></i> FAVORIT
+            </a>
+            @if(Auth::user()->role === 'admin')
+                <a href="{{ route('admin.kost.index') }}" class="text-red-400 border-b-2 border-red-400 pb-1 hover:text-red-300 font-bold ml-4">
+                    <i class="fas fa-cogs"></i> KELOLA DATA
+                </a>
+            @endif
             
             <div class="ml-4 flex items-center gap-2 text-yellow-400">
                 <i class="fas fa-user-circle text-xl"></i>
@@ -35,6 +43,17 @@
             </div>
         </div>
     </nav>
+
+    <div class="max-w-xl mx-auto mt-8 px-6">
+        <form action="{{ route('kost.index') }}" method="GET" class="relative">
+            <input type="text" name="search" value="{{ request('search') }}"
+                class="w-full bg-white/10 border border-white/20 text-white placeholder-gray-400 rounded-lg px-4 py-3 pl-10 focus:outline-none focus:bg-white/20 transition"
+                placeholder="Cari kos lagi...">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fas fa-search text-gray-400"></i>
+            </div>
+        </form>
+    </div>
 
     <div class="text-center py-10 text-white">
         <h1 class="text-4xl font-bold tracking-widest uppercase">PILIHAN KOST</h1>

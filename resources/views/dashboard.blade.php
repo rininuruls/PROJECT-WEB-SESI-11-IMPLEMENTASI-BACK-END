@@ -55,14 +55,16 @@
             <a href="{{ route('dashboard') }}" class="hover:text-gray-300 border-b-2 border-transparent hover:border-white pb-1">HOME</a>
             <a href="#" class="hover:text-gray-300 border-b-2 border-transparent hover:border-white pb-1">ABOUT</a>
             <a href="{{ route('kost.index') }}" class="hover:text-gray-300 border-b-2 border-transparent hover:border-white pb-1">KOST</a>
+            
+            <a href="{{ route('wishlist.index') }}" class="hover:text-red-400 border-b-2 border-transparent hover:border-red-400 pb-1 flex items-center gap-1 transition">
+                <i class="fas fa-heart"></i> FAVORIT
+            </a>
             @if(Auth::user()->role === 'admin')
                 <a href="{{ route('admin.kost.index') }}" class="text-red-400 border-b-2 border-red-400 pb-1 hover:text-red-300 font-bold ml-4">
                     <i class="fas fa-cogs"></i> KELOLA DATA
                 </a>
             @endif
             
-            <i class="fas fa-search text-xl cursor-pointer hover:text-gray-300"></i>
-
             <div class="ml-6 relative group">
             <button class="flex items-center gap-2 text-yellow-400 hover:text-yellow-300 focus:outline-none transition">
                 <i class="fas fa-user-circle text-xl"></i>
@@ -74,6 +76,10 @@
                 
                 <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-green-700 transition">
                     <i class="fas fa-user-cog mr-2"></i> Edit Profil
+                </a>
+
+                <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-600 transition">
+                    <i class="fas fa-heart mr-2 text-red-500"></i> Favorit Saya
                 </a>
 
                 <hr class="my-1 border-gray-100">
@@ -89,10 +95,38 @@
         </div>
     </nav>
 
-    <header class="hero-section">
-        <div class="text-white z-10 mt-16">
-            <h1 class="font-script text-9xl mb-4 drop-shadow-lg">Kost Yuhu</h1>
-            <p class="text-xl tracking-[6px] uppercase font-medium drop-shadow-md">Tenang, Aman Dan Nyaman</p>
+    <header class="hero-section relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30"></div>
+
+        <div class="text-white z-10 w-full px-4 text-center">
+            <h1 class="font-script text-7xl md:text-9xl mb-4 drop-shadow-2xl animate-fade-in-up">
+                Kost Yuhu
+            </h1>
+            <p class="text-lg md:text-xl tracking-[6px] uppercase font-light drop-shadow-lg mb-12 opacity-90">
+                Tenang, Aman Dan Nyaman
+            </p>
+
+            <div class="w-full max-w-2xl mx-auto transform transition-all hover:scale-[1.02] duration-300">
+                <form action="{{ route('search') }}" method="GET" class="relative flex items-center group">
+                    
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-6 pointer-events-none z-10">
+                        <i class="fas fa-search text-gray-400 text-xl group-focus-within:text-green-600 transition"></i>
+                    </div>
+                     
+                    <input type="text" 
+                           name="keyword" 
+                           class="block w-full p-3 pl-16 pr-40 text-gray-900 text-lg rounded-full bg-white/95 backdrop-blur-sm shadow-2xl border-2 border-transparent focus:border-green-500 focus:ring-4 focus:ring-green-500/20 focus:outline-none transition-all placeholder-gray-400" 
+                           placeholder="Cari lokasi, nama kos, atau kecamatan..." 
+                           autocomplete="off">
+                    
+                    <button type="submit" class="absolute right-3 top-1 bottom-1 bg-green-800 hover:bg-green-900 text-white font-bold rounded-full px-8 transition-all duration-300 shadow-lg hover:shadow-green-900/50 flex items-center gap-2">
+                        <span>Cari</span>
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </button>
+
+                </form>
+            </div>
+
         </div>
     </header>
 

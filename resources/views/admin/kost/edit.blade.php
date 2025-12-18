@@ -32,6 +32,11 @@
                         <input type="number" name="price" value="{{ old('price', $kost->price) }}" class="w-full border p-3 rounded-lg" required>
                     </div>
 
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Nomor WA Pemilik</label>
+                        <input type="text" name="owner_phone" value="{{ old('owner_phone', $kost->owner_phone) }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                    </div>
+
                     <div>
                         <label class="block text-sm font-bold mb-2">Tipe Kost</label>
                         <select name="type" class="w-full border p-3 rounded-lg">
